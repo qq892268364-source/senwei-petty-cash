@@ -1983,3 +1983,80 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   v2.4 Apple Flagship Details — SF Symbols Avatars & Native Swipe-to-Delete
+   ========================================================================== */
+
+.record-avatar svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.swipe-item {
+  position: relative;
+  overflow: hidden;
+  background: var(--ios-red);
+}
+
+.swipe-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 66px;
+  right: 0;
+  bottom: 0;
+  height: 0.5px;
+  background: var(--separator);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.swipe-item .record-row {
+  position: relative;
+  z-index: 2;
+  background: var(--bg-card);
+  transition: transform 0.32s var(--ease-apple-decel), background-color 0.15s ease;
+  will-change: transform;
+  touch-action: pan-y;
+}
+
+.swipe-item .record-row::after {
+  display: none;
+}
+
+.swipe-item.swiping .record-row {
+  transition: none;
+}
+
+.swipe-delete-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 80px;
+  background: var(--ios-red);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  z-index: 1;
+}
+
+.swipe-delete-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.swipe-delete-btn:active {
+  filter: brightness(0.9);
+}
+
+/* Continuous scroll-driven compact title */
+.nav-compact-title {
+  transition: none;
+}

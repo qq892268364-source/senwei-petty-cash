@@ -490,17 +490,96 @@
     `;
   }
 
-  function renderRecordRowHtml(r) {
+  function getCategoryVisual(cat, isFund) {
+    if (isFund) {
+      return {
+        color: '#34C759',
+        bg: 'rgba(52, 199, 89, 0.14)',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>'
+      };
+    }
+    const name = String(cat || '');
+    if (name.includes('云') || name.includes('AI') || name.includes('充值')) {
+      return {
+        color: '#007AFF',
+        bg: 'rgba(0, 122, 255, 0.12)',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>'
+      };
+    }
+    if (name.includes('招聘') || name.includes('人力') || name.includes('BOSS')) {
+      return {
+        color: '#5856D6',
+        bg: 'rgba(88, 86, 214, 0.13)',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>'
+      };
+    }
+    if (name.includes('金种子') || name.includes('激励') || name.includes('奖')) {
+      return {
+        color: '#FF9500',
+        bg: 'rgba(255, 149, 0, 0.14)',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+      };
+    }
+    if (name.includes('通讯') || name.includes('宽带') || name.includes('话费') || name.includes('电信')) {
+      return {
+        color: '#00C7BE',
+        bg: 'rgba(0, 199, 190, 0.14)',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>'
+      };
+    }
+    if (name.includes('报销') || name.includes('汇总')) {
+      return {
+        color: '#AF52DE',
+        bg: 'rgba(175, 82, 222, 0.13)',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>'
+      };
+    }
+    if (name.includes('餐饮') || name.includes('招待') || name.includes('吃')) {
+      return {
+        color: '#FF2D55',
+        bg: 'rgba(255, 45, 85, 0.13)',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>'
+      };
+    }
+    if (name.includes('差旅') || name.includes('交通') || name.includes('打车')) {
+      return {
+        color: '#FF9500',
+        bg: 'rgba(255, 149, 0, 0.14)',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="17.5" r="2.5"/></svg>'
+      };
+    }
+    if (name.includes('快递') || name.includes('物流')) {
+      return {
+        color: '#A2845E',
+        bg: 'rgba(162, 132, 94, 0.15)',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>'
+      };
+    }
+    if (name.includes('办公') || name.includes('采购')) {
+      return {
+        color: '#007AFF',
+        bg: 'rgba(0, 122, 255, 0.12)',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>'
+      };
+    }
+    return {
+      color: getCategoryColor(name),
+      bg: 'rgba(120, 120, 128, 0.12)',
+      svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>'
+    };
+  }
+
+  function renderRecordRowHtml(r, allowSwipe = true) {
     const isFund = r.type === 'fund';
     const title = isFund ? '老板打款 / 收入' : (r.category || '其他支出');
-    const avatarText = isFund ? '入' : title.slice(0, 1);
+    const vis = getCategoryVisual(title, isFund);
     const amtText = isFund ? `+${formatMoney(r.amountCents)}` : `-${formatMoney(r.amountCents)}`;
     const amtClass = isFund ? 'text-green' : 'text-primary';
     const noteText = r.note ? escapeHtml(r.note) : (isFund ? '备用金入账' : '无备注');
 
-    return `
+    const rowHtml = `
       <button type="button" class="record-row" data-id="${escapeHtml(r.id)}">
-        <div class="record-avatar ${isFund ? 'fund' : 'expense'}">${escapeHtml(avatarText)}</div>
+        <div class="record-avatar" style="background:${vis.bg};color:${vis.color}">${vis.svg}</div>
         <div class="record-main">
           <div class="record-title-line">
             <span class="record-cat">${escapeHtml(title)}</span>
@@ -515,11 +594,107 @@
         </div>
       </button>
     `;
+
+    if (!allowSwipe || ui.readOnly) return rowHtml;
+
+    return `
+      <div class="swipe-item" data-id="${escapeHtml(r.id)}">
+        <button type="button" class="swipe-delete-btn" data-del-id="${escapeHtml(r.id)}" aria-label="删除">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          <span>删除</span>
+        </button>
+        ${rowHtml}
+      </div>
+    `;
+  }
+
+  let openSwipeRow = null;
+  function closeOpenSwipe(exceptRow = null) {
+    if (openSwipeRow && openSwipeRow !== exceptRow) {
+      openSwipeRow.style.transform = '';
+      openSwipeRow.dataset.open = '0';
+      openSwipeRow = null;
+    }
   }
 
   function bindRecordRowClicks(container, enrichedList) {
+    container.querySelectorAll('.swipe-delete-btn').forEach((delBtn) => {
+      delBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = delBtn.dataset.delId;
+        if (!confirm('确定删除这条记录吗？删除后剩余备用金将实时重算。')) {
+          closeOpenSwipe();
+          return;
+        }
+        state.currentCycle.records = state.currentCycle.records.filter((r) => r.id !== id);
+        openSwipeRow = null;
+        saveLocalState();
+        renderAll();
+        showToast('已删除并重算余额');
+      });
+    });
+
     container.querySelectorAll('.record-row').forEach((btn) => {
+      const swipeWrap = btn.closest('.swipe-item');
+      let movedHoriz = false;
+
+      if (swipeWrap && !ui.readOnly) {
+        let sx = 0, sy = 0, baseOffset = 0, curOffset = 0, locked = null;
+
+        btn.addEventListener('pointerdown', (e) => {
+          sx = e.clientX;
+          sy = e.clientY;
+          baseOffset = btn.dataset.open === '1' ? -80 : 0;
+          curOffset = baseOffset;
+          locked = null;
+          movedHoriz = false;
+          closeOpenSwipe(btn);
+        });
+
+        btn.addEventListener('pointermove', (e) => {
+          if (sx === 0 && sy === 0) return;
+          const dx = e.clientX - sx;
+          const dy = e.clientY - sy;
+          if (!locked) {
+            if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+              locked = 'x';
+              swipeWrap.classList.add('swiping');
+              btn.setPointerCapture(e.pointerId);
+            } else if (Math.abs(dy) > 8) {
+              locked = 'y';
+            }
+          }
+          if (locked === 'x') {
+            movedHoriz = true;
+            curOffset = Math.max(-96, Math.min(0, baseOffset + dx));
+            btn.style.transform = `translateX(${curOffset}px)`;
+          }
+        });
+
+        const endSwipe = () => {
+          if (locked === 'x') {
+            swipeWrap.classList.remove('swiping');
+            if (curOffset < -38) {
+              btn.style.transform = 'translateX(-80px)';
+              btn.dataset.open = '1';
+              openSwipeRow = btn;
+            } else {
+              btn.style.transform = '';
+              btn.dataset.open = '0';
+              if (openSwipeRow === btn) openSwipeRow = null;
+            }
+          }
+          sx = 0; sy = 0; locked = null;
+        };
+
+        btn.addEventListener('pointerup', endSwipe);
+        btn.addEventListener('pointercancel', endSwipe);
+      }
+
       btn.addEventListener('click', () => {
+        if (movedHoriz) { movedHoriz = false; return; }
+        if (btn.dataset.open === '1') { closeOpenSwipe(); return; }
+        closeOpenSwipe();
         const rec = enrichedList.find((r) => r.id === btn.dataset.id);
         if (!rec) return;
         if (ui.readOnly) openReadOnlyDetailSheet(rec);
@@ -826,7 +1001,7 @@
       <div class="section-block">
         <div class="section-header"><h3 class="section-title">本期全部明细（${enriched.length}笔）</h3></div>
         <div class="inset-card list-group" id="histDetailRecordList">
-          ${enriched.length ? enriched.map((r) => renderRecordRowHtml(r)).join('') : '<div class="empty-list-placeholder">无明细</div>'}
+          ${enriched.length ? enriched.map((r) => renderRecordRowHtml(r, false)).join('') : '<div class="empty-list-placeholder">无明细</div>'}
         </div>
       </div>
     `;
@@ -1054,8 +1229,15 @@
   // =========================================================================
   function bindEvents() {
     const appShell = $('app');
+    const navBar = $('navBar');
+    const compactTitle = $('navCompactTitle');
     appShell.addEventListener('scroll', () => {
-      $('navBar').classList.toggle('scrolled', appShell.scrollTop > 56);
+      const y = appShell.scrollTop;
+      const p = Math.min(1, Math.max(0, (y - 16) / 36));
+      compactTitle.style.opacity = String(p.toFixed(3));
+      compactTitle.style.transform = `translateY(${((1 - p) * 5).toFixed(2)}px)`;
+      navBar.classList.toggle('scrolled', p > 0.35);
+      closeOpenSwipe();
     }, { passive: true });
 
     $('themeToggleBtn').addEventListener('click', () => {
