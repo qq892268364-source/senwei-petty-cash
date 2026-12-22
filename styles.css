@@ -1731,16 +1731,13 @@ button {
   --card-shadow-hover: 0 18px 44px -10px rgba(0, 0, 0, 0.68), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
 }
 
-/* Subtle Apple Ambient Canvas */
+/* Pure Apple HIG System Canvas (No tinted glow) */
 body {
-  background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 122, 255, 0.06), transparent 70%);
-  background-attachment: fixed;
+  background-image: none;
 }
 
 [data-theme="dark"] body {
-  background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(10, 132, 255, 0.12), transparent 70%);
+  background-image: none;
 }
 
 /* iOS Native Modal Depth Scaling on App Shell */
@@ -1760,31 +1757,21 @@ body {
   filter: brightness(0.84);
 }
 
-/* Apple Wallet / Card Specular Hero Card */
+/* Pure Native Apple HIG Hero Card */
 .hero-card {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.9) 100%);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  box-shadow: var(--card-shadow-apple), var(--specular-rim);
-  border-radius: 28px;
+  background: var(--bg-card);
+  box-shadow: var(--card-shadow-apple);
+  border-radius: 26px;
   padding: 22px 22px 20px;
   transition: transform 0.32s var(--ease-apple-decel), box-shadow 0.32s ease;
 }
 
 [data-theme="dark"] .hero-card {
-  background: linear-gradient(180deg, rgba(36, 36, 39, 0.92) 0%, rgba(26, 26, 29, 0.94) 100%);
+  background: var(--bg-card);
 }
 
 .hero-card::before {
-  content: "";
-  position: absolute;
-  top: -60px;
-  right: -40px;
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 122, 255, 0.09) 0%, transparent 70%);
-  pointer-events: none;
+  display: none;
 }
 
 .hero-amount {
@@ -1802,16 +1789,16 @@ body {
 }
 
 .hero-progress-fill {
-  background: linear-gradient(90deg, #007AFF 0%, #34AADC 100%);
-  transition: width 0.65s var(--ease-apple-decel), background 0.35s ease;
+  background: var(--ios-blue);
+  transition: width 0.65s var(--ease-apple-decel), background-color 0.35s ease;
 }
 
 .hero-progress-fill.warn {
-  background: linear-gradient(90deg, #FF9500 0%, #FFCC00 100%);
+  background: var(--ios-orange);
 }
 
 .hero-progress-fill.danger {
-  background: linear-gradient(90deg, #FF3B30 0%, #FF6961 100%);
+  background: var(--ios-red);
 }
 
 /* Inset Cards Specular Rim & Hover Polish */
@@ -1851,22 +1838,24 @@ body {
 .primary-cta-btn {
   position: relative;
   overflow: hidden;
-  box-shadow: 0 12px 26px -8px rgba(0, 122, 255, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  transition: transform 0.22s var(--ease-apple-spring), box-shadow 0.22s ease, filter 0.2s ease;
+  box-shadow: none;
+  transition: transform 0.2s var(--ease-apple-spring), opacity 0.2s ease;
 }
 
 .primary-cta-btn.cta-income {
-  background: linear-gradient(180deg, #34C759 0%, #28B84D 100%);
-  box-shadow: 0 12px 26px -8px rgba(52, 199, 89, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  background: var(--ios-green);
+  box-shadow: none;
 }
 
 .primary-cta-btn.cta-expense {
-  background: linear-gradient(180deg, #0A84FF 0%, #007AFF 100%);
+  background: var(--ios-blue);
+  box-shadow: none;
 }
 
 .primary-cta-btn:active {
-  transform: scale(0.965);
-  box-shadow: 0 4px 12px -4px rgba(0, 122, 255, 0.3);
+  transform: scale(0.97);
+  opacity: 0.88;
+  box-shadow: none;
 }
 
 /* Liquid Glass Floating Tab Bar + Spring Sliding Pill */
