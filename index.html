@@ -193,36 +193,36 @@
         </div>
       </section>
     </main>
-
-    <!-- Bottom Floating Liquid Glass Tab Bar -->
-    <nav class="tab-bar" id="tabBar" aria-label="主导航">
-      <div class="tab-active-pill" id="tabActivePill" aria-hidden="true"></div>
-      <button class="tab-item active" data-tab="overview">
-        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="7" height="9" rx="2"></rect>
-          <rect x="14" y="3" width="7" height="5" rx="2"></rect>
-          <rect x="14" y="12" width="7" height="9" rx="2"></rect>
-          <rect x="3" y="16" width="7" height="5" rx="2"></rect>
-        </svg>
-        <span>总账</span>
-      </button>
-      <button class="tab-item" data-tab="expense">
-        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9"></circle>
-          <line x1="8" y1="12" x2="16" y2="12"></line>
-        </svg>
-        <span>支出</span>
-      </button>
-      <button class="tab-item" data-tab="income">
-        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9"></circle>
-          <line x1="12" y1="8" x2="12" y2="16"></line>
-          <line x1="8" y1="12" x2="16" y2="12"></line>
-        </svg>
-        <span>收入</span>
-      </button>
-    </nav>
   </div>
+
+  <!-- Bottom Floating Liquid Glass Tab Bar (Always Fixed to Viewport) -->
+  <nav class="tab-bar" id="tabBar" aria-label="主导航">
+    <div class="tab-active-pill" id="tabActivePill" aria-hidden="true"></div>
+    <button class="tab-item active" data-tab="overview">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="9" rx="2"></rect>
+        <rect x="14" y="3" width="7" height="5" rx="2"></rect>
+        <rect x="14" y="12" width="7" height="9" rx="2"></rect>
+        <rect x="3" y="16" width="7" height="5" rx="2"></rect>
+      </svg>
+      <span>总账</span>
+    </button>
+    <button class="tab-item" data-tab="expense">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"></circle>
+        <line x1="8" y1="12" x2="16" y2="12"></line>
+      </svg>
+      <span>支出</span>
+    </button>
+    <button class="tab-item" data-tab="income">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"></circle>
+        <line x1="12" y1="8" x2="12" y2="16"></line>
+        <line x1="8" y1="12" x2="16" y2="12"></line>
+      </svg>
+      <span>收入</span>
+    </button>
+  </nav>
 
   <!-- Sheet Backdrop -->
   <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true"></div>

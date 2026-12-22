@@ -1741,7 +1741,6 @@ body {
   background: transparent;
   transition: transform 0.44s var(--ease-apple-sheet), border-radius 0.44s var(--ease-apple-sheet), filter 0.36s ease;
   transform-origin: center top;
-  will-change: transform;
 }
 
 .app-shell.modal-depth-active {
