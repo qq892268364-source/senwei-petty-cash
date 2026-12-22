@@ -1,4 +1,4 @@
-const CACHE_NAME = 'petty-cash-apple-v3';
+const CACHE_NAME = 'petty-cash-apple-v4';
 const ASSETS = [
   './',
   './index.html',

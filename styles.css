@@ -143,21 +143,24 @@ button {
   background: var(--bg-grouped);
 }
 
-/* Top Glass Navigation Bar */
+/* Top Glass Navigation Bar (Always Fixed to Viewport) */
 .nav-bar {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 40;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  z-index: 50;
   padding-top: max(var(--safe-top), 10px);
-  background: transparent;
+  background: var(--glass-bg);
+  backdrop-filter: saturate(190%) blur(22px);
+  -webkit-backdrop-filter: saturate(190%) blur(22px);
   border-bottom: 0.5px solid transparent;
-  transition: background-color 0.24s ease, border-color 0.24s ease, backdrop-filter 0.24s ease;
+  transition: border-color 0.24s ease, background-color 0.24s ease;
 }
 
 .nav-bar.scrolled {
-  background: var(--glass-bg);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-bottom-color: var(--separator);
 }
 
@@ -277,7 +280,7 @@ button {
 
 /* Main Content */
 .main-content {
-  padding: 0 16px calc(108px + var(--safe-bottom));
+  padding: calc(64px + max(var(--safe-top), 10px)) 16px calc(114px + var(--safe-bottom));
 }
 
 .tab-view {

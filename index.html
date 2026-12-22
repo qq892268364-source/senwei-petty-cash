@@ -11,34 +11,35 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=2.1" />
+  <link rel="stylesheet" href="./styles.css?v=2.2" />
 </head>
 <body>
-  <div id="app" class="app-shell">
-    <!-- Top Liquid Glass Navigation Bar -->
-    <header class="nav-bar" id="navBar">
-      <div class="nav-bar-inner">
-        <div class="nav-left">
-          <span class="nav-compact-title" id="navCompactTitle">总账</span>
-        </div>
-        <div class="nav-right">
-          <button class="icon-btn" id="themeToggleBtn" aria-label="切换深浅色" title="切换外观">
-            <svg class="sf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="themeIcon">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            </svg>
-          </button>
-          <button class="pill-btn pill-btn-subtle" id="openToolsBtn">
-            <svg class="sf-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
-              <polyline points="16 6 12 2 8 6"></polyline>
-              <line x1="12" y1="2" x2="12" y2="15"></line>
-            </svg>
-            <span>对账 / 归档</span>
-          </button>
-        </div>
+  <!-- Top Liquid Glass Navigation Bar (Always Fixed to Viewport) -->
+  <header class="nav-bar" id="navBar">
+    <div class="nav-bar-inner">
+      <div class="nav-left">
+        <span class="nav-compact-title" id="navCompactTitle">总账</span>
       </div>
-    </header>
+      <div class="nav-right">
+        <button class="icon-btn" id="themeToggleBtn" aria-label="切换深浅色" title="切换外观">
+          <svg class="sf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="themeIcon">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <button class="pill-btn pill-btn-subtle" id="openToolsBtn">
+          <svg class="sf-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+            <polyline points="16 6 12 2 8 6"></polyline>
+            <line x1="12" y1="2" x2="12" y2="15"></line>
+          </svg>
+          <span>对账 / 归档</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="app" class="app-shell">
 
     <!-- Read-Only Boss Banner -->
     <div class="boss-banner hidden" id="bossBanner">
@@ -337,7 +338,7 @@
             <span class="row-chevron">›</span>
           </button>
         </div>
-        <div class="share-hint" style="text-align:center;margin-top:14px;">当前版本 v2.1 · 底部固定锁屏版</div>
+        <div class="share-hint" style="text-align:center;margin-top:14px;">当前版本 v2.2 · 顶底双固定版</div>
       </div>
     </div>
   </div>
@@ -423,6 +424,6 @@
   <!-- Toast -->
   <div class="toast-pill" id="toastPill" role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=2.1"></script>
+  <script src="./app.js?v=2.2"></script>
 </body>
 </html>
