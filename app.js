@@ -1053,7 +1053,7 @@
   // =========================================================================
   function bindEvents() {
     window.addEventListener('scroll', () => {
-      $('navBar').classList.toggle('scrolled', window.scrollY > 20);
+      $('navBar').classList.toggle('scrolled', window.scrollY > 56);
     }, { passive: true });
 
     $('themeToggleBtn').addEventListener('click', () => {
