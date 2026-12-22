@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="备用金" />
+  <meta name="theme-color" content="#F2F2F7" id="themeColorMeta" />
+  <title>备用金记账</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Liquid Glass Navigation Bar -->
+    <header class="nav-bar" id="navBar">
+      <div class="nav-bar-inner">
+        <div class="nav-left">
+          <span class="nav-compact-title" id="navCompactTitle">总账</span>
+        </div>
+        <div class="nav-right">
+          <button class="icon-btn" id="themeToggleBtn" aria-label="切换深浅色" title="切换外观">
+            <svg class="sf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="themeIcon">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+          <button class="pill-btn pill-btn-subtle" id="openToolsBtn">
+            <svg class="sf-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+              <polyline points="16 6 12 2 8 6"></polyline>
+              <line x1="12" y1="2" x2="12" y2="15"></line>
+            </svg>
+            <span>对账 / 归档</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Read-Only Boss Banner -->
+    <div class="boss-banner hidden" id="bossBanner">
+      <div class="boss-banner-left">
+        <span class="boss-dot"></span>
+        <div>
+          <div class="boss-banner-title">老板只读对账视图</div>
+          <div class="boss-banner-sub" id="bossSnapshotTime">仅可查看与导出，无法修改账目</div>
+        </div>
+      </div>
+      <button class="boss-exit-btn hidden" id="exitPreviewBtn">退出预览</button>
+    </div>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="main-content" id="mainContent">
+      <!-- TAB 1: 总账 (纯粹看核心数据 + 支出去了哪 + 扎账) -->
+      <section class="tab-view active" id="view-overview" data-title="总账">
+        <div class="large-title-wrap title-row">
+          <div>
+            <div class="large-title-eyebrow" id="ledgerSubtitle">个人备用金账本</div>
+            <h1 class="large-title">总账</h1>
+          </div>
+          <button class="cycle-chip-btn" id="editCycleBtn" title="修改当前记账周期">
+            <span id="cycleRangeLabel">12/16 - 01/16</span>
+            <svg class="sf-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+
+        <!-- Core Two-Number Hero Card -->
+        <div class="hero-card">
+          <div class="hero-header">
+            <span class="hero-label">目前剩余备用金</span>
+            <span class="status-badge status-healthy" id="balanceStatusBadge">余额充足</span>
+          </div>
+          <div class="hero-amount tabular" id="remainingAmount">¥0.00</div>
+
+          <div class="hero-progress-wrap">
+            <div class="hero-progress-track">
+              <div class="hero-progress-fill" id="usageProgressFill" style="width: 0%"></div>
+            </div>
+            <div class="hero-progress-meta">
+              <span id="usagePercentText">已使用 0%</span>
+              <span id="cycleExpenseInline">本期已支出 ¥0.00</span>
+            </div>
+          </div>
+
+          <div class="hero-metrics-grid">
+            <div class="hero-metric">
+              <span class="metric-label">备用金总额</span>
+              <span class="metric-value text-green tabular" id="totalFundAmount">¥0.00</span>
+              <span class="metric-sub" id="totalFundSub">期初结转 + 本期收入</span>
+            </div>
+            <div class="hero-metric-divider"></div>
+            <div class="hero-metric">
+              <span class="metric-label">本期总支出</span>
+              <span class="metric-value text-primary tabular" id="totalExpenseAmount">¥0.00</span>
+              <span class="metric-sub" id="totalExpenseSub">共 0 笔支出</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Where Money Went (支出是从哪里支出出去的) -->
+        <div class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">支出去了哪里</h2>
+            <button class="text-link" id="goToExpenseTabBtn">查看支出明细 ›</button>
+          </div>
+          <div class="inset-card" id="overviewCategoryList"></div>
+        </div>
+
+        <!-- Cycle Closing Action (Editor Only) -->
+        <div class="section-block" id="closeCycleBlock">
+          <button class="close-cycle-banner-btn" id="btnOpenCloseCycle">
+            <div class="close-cycle-left">
+              <span class="close-cycle-icon">✓</span>
+              <div class="close-cycle-text">
+                <strong>本周期扎账（结转下期）</strong>
+                <small>周期结束点此封存归档，剩余备用金自动转入下期</small>
+              </div>
+            </div>
+            <span class="row-chevron">›</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 2: 支出 (记支出 + 支出明细) -->
+      <section class="tab-view" id="view-expense" data-title="支出">
+        <div class="large-title-wrap title-row">
+          <div>
+            <div class="large-title-eyebrow" id="expensePeriodSub">当前周期支出</div>
+            <h1 class="large-title">支出</h1>
+          </div>
+          <div class="header-total-badge text-red tabular" id="expenseHeaderTotal">-¥0.00</div>
+        </div>
+
+        <!-- Big Add Expense CTA (Editor Only) -->
+        <button class="primary-cta-btn cta-expense" id="btnAddExpense">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          <span>记一笔支出</span>
+        </button>
+
+        <!-- Expense Records List -->
+        <div class="section-block">
+          <div class="section-header">
+            <h2 class="section-title" id="expenseListTitle">全部支出明细</h2>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button class="text-link hidden" id="clearExpenseFilterBtn">显示全部</button>
+              <span class="section-count" id="expenseListCount">0 笔</span>
+            </div>
+          </div>
+          <div class="inset-card list-group" id="expenseRecordsList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: 收入 (记老板打款/入账 + 收入明细) -->
+      <section class="tab-view" id="view-income" data-title="收入">
+        <div class="large-title-wrap title-row">
+          <div>
+            <div class="large-title-eyebrow" id="incomePeriodSub">当前周期备用金入账</div>
+            <h1 class="large-title">收入</h1>
+          </div>
+          <div class="header-total-badge text-green tabular" id="incomeHeaderTotal">+¥0.00</div>
+        </div>
+
+        <!-- Big Add Income CTA (Editor Only) -->
+        <button class="primary-cta-btn cta-income" id="btnAddIncome">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"></path></svg>
+          <span>记一笔老板打款 / 收入</span>
+        </button>
+
+        <!-- Opening Balance Card -->
+        <div class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">上期结转（期初备用金）</h2>
+          </div>
+          <div class="inset-card opening-card" id="openingBalanceCard">
+            <div class="opening-card-left">
+              <strong>期初结转备用金</strong>
+              <small id="openingCycleNote">上个周期扎账后结转而来</small>
+            </div>
+            <div class="opening-card-val text-green tabular" id="incomeOpeningAmount">¥0.00</div>
+          </div>
+        </div>
+
+        <!-- Income Records List -->
+        <div class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">本期打款 / 收入明细</h2>
+            <span class="section-count" id="incomeListCount">0 笔</span>
+          </div>
+          <div class="inset-card list-group" id="incomeRecordsList"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Floating Liquid Glass Tab Bar -->
+    <nav class="tab-bar" id="tabBar" aria-label="主导航">
+      <div class="tab-active-pill" id="tabActivePill" aria-hidden="true"></div>
+      <button class="tab-item active" data-tab="overview">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="9" rx="2"></rect>
+          <rect x="14" y="3" width="7" height="5" rx="2"></rect>
+          <rect x="14" y="12" width="7" height="9" rx="2"></rect>
+          <rect x="3" y="16" width="7" height="5" rx="2"></rect>
+        </svg>
+        <span>总账</span>
+      </button>
+      <button class="tab-item" data-tab="expense">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <span>支出</span>
+      </button>
+      <button class="tab-item" data-tab="income">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <line x1="12" y1="8" x2="12" y2="16"></line>
+          <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <span>收入</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Sheet Backdrop -->
+  <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true"></div>
+
+  <!-- Sheet 1: Record Form -->
+  <div class="bottom-sheet" id="recordSheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-grabber-zone" id="sheetGrabberZone"><div class="sheet-grabber"></div></div>
+    <div class="sheet-header">
+      <button class="sheet-cancel-btn" id="sheetCancelBtn">取消</button>
+      <h2 class="sheet-title" id="sheetTitle">记一笔支出</h2>
+      <button class="sheet-save-btn" id="sheetSaveBtn">保存</button>
+    </div>
+    <div class="sheet-body">
+      <div class="amount-input-box">
+        <span class="currency-prefix">¥</span>
+        <input type="number" id="fieldAmount" inputmode="decimal" step="0.01" min="0" placeholder="0.00" class="amount-input tabular" />
+      </div>
+
+      <div class="form-section" id="categoryFieldGroup">
+        <div class="form-label-row">
+          <label>支出用途 / 去向分类</label>
+          <button type="button" class="text-link-sm" id="quickAddCatBtn">+ 新增分类</button>
+        </div>
+        <div class="category-chips" id="categoryChips"></div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-label-row"><label id="methodLabel">支付方式</label></div>
+        <div class="method-chips" id="methodChips">
+          <button type="button" class="chip active" data-method="微信">微信</button>
+          <button type="button" class="chip" data-method="支付宝">支付宝</button>
+          <button type="button" class="chip" data-method="银行卡">银行卡</button>
+          <button type="button" class="chip" data-method="现金">现金</button>
+        </div>
+      </div>
+
+      <div class="inset-card form-group sheet-fields">
+        <div class="form-row">
+          <label for="fieldDate">发生日期</label>
+          <input type="date" id="fieldDate" class="ios-date-input tabular" />
+        </div>
+        <div class="form-row form-row-col">
+          <label for="fieldNote" id="noteLabel">具体去向说明（支持多行）</label>
+          <textarea id="fieldNote" rows="5" maxlength="2000" placeholder="写清楚用途，方便给老板对账..."></textarea>
+        </div>
+      </div>
+
+      <button type="button" class="ios-btn ios-btn-danger hidden" id="sheetDeleteBtn">删除此条记录</button>
+    </div>
+  </div>
+
+  <!-- Sheet 2: Tools / Reconcile / History Archive Drawer -->
+  <div class="bottom-sheet" id="toolsSheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-grabber-zone" id="toolsGrabber"><div class="sheet-grabber"></div></div>
+    <div class="sheet-header">
+      <button class="sheet-cancel-btn" id="toolsCloseBtn">完成</button>
+      <h2 class="sheet-title">对账与归档</h2>
+      <span class="sheet-spacer"></span>
+    </div>
+    <div class="sheet-body">
+      <!-- Export Excel -->
+      <div class="section-block">
+        <div class="section-header"><h3 class="section-title">导出对账单</h3></div>
+        <div class="inset-card form-group">
+          <div class="form-row">
+            <label for="exportCycleSelect">选择账期</label>
+            <select id="exportCycleSelect" class="ios-select"></select>
+          </div>
+          <div class="export-actions-stack">
+            <button class="ios-btn ios-btn-primary" id="exportExcelBtn">导出 Excel 表格（.xls）</button>
+            <button class="ios-btn ios-btn-secondary" id="exportCsvBtn">导出 CSV 表格（.csv）</button>
+            <button class="ios-btn ios-btn-ghost" id="copySummaryTextBtn">复制微信文字对账摘要</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boss Share -->
+      <div class="section-block" id="bossShareSection">
+        <div class="section-header"><h3 class="section-title">老板只读查看</h3></div>
+        <div class="inset-card card-pad">
+          <div class="share-btn-row">
+            <button class="ios-btn ios-btn-primary" id="copyBossLinkBtn">复制只读链接</button>
+            <button class="ios-btn ios-btn-secondary" id="previewBossViewBtn">预览老板视角</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Archived Cycles -->
+      <div class="section-block">
+        <div class="section-header">
+          <h3 class="section-title">历史扎账归档</h3>
+          <span class="section-count" id="historyCountLabel">0 期</span>
+        </div>
+        <div class="history-cards-stack" id="historyList"></div>
+      </div>
+
+      <!-- Settings & Backup -->
+      <div class="section-block" id="settingsSection">
+        <div class="section-header"><h3 class="section-title">备份与设置</h3></div>
+        <div class="inset-card list-group">
+          <button class="list-action-row" id="backupJsonBtn">
+            <span>导出账本备份（JSON）</span>
+            <span class="row-chevron">›</span>
+          </button>
+          <label class="list-action-row" for="restoreJsonInput">
+            <span>从备份文件恢复</span>
+            <span class="row-chevron">›</span>
+            <input type="file" id="restoreJsonInput" accept=".json" class="sr-only" />
+          </label>
+          <button class="list-action-row text-red" id="resetDefaultDataBtn">
+            <span>重置为初始账本数据</span>
+            <span class="row-chevron">›</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sheet 3: Cycle Edit -->
+  <div class="bottom-sheet" id="cycleEditSheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-grabber-zone" id="cycleEditGrabber"><div class="sheet-grabber"></div></div>
+    <div class="sheet-header">
+      <button class="sheet-cancel-btn" id="cycleEditCancelBtn">取消</button>
+      <h2 class="sheet-title">设置记账周期</h2>
+      <button class="sheet-save-btn" id="cycleEditSaveBtn">保存</button>
+    </div>
+    <div class="sheet-body">
+      <div class="inset-card form-group">
+        <div class="form-row">
+          <label for="cycleStartInput">周期开始日期</label>
+          <input type="date" id="cycleStartInput" class="ios-date-input tabular" />
+        </div>
+        <div class="form-row">
+          <label for="cycleEndInput">周期结束日期</label>
+          <input type="date" id="cycleEndInput" class="ios-date-input tabular" />
+        </div>
+        <div class="form-row">
+          <label for="cycleOpeningInput">期初结转（元）</label>
+          <input type="number" id="cycleOpeningInput" step="0.01" class="inline-input tabular" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sheet 4: One-Click Close Cycle -->
+  <div class="bottom-sheet" id="closeCycleSheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-grabber-zone" id="closeCycleGrabber"><div class="sheet-grabber"></div></div>
+    <div class="sheet-header">
+      <button class="sheet-cancel-btn" id="closeCycleCancelBtn">取消</button>
+      <h2 class="sheet-title">本周期扎账确认</h2>
+      <span class="sheet-spacer"></span>
+    </div>
+    <div class="sheet-body">
+      <div class="close-summary-card" id="closeSummaryCard"></div>
+      <div class="inset-card form-group" style="margin-bottom:14px;">
+        <div class="form-row">
+          <label for="closeTitleInput">本期归档名称</label>
+          <input type="text" id="closeTitleInput" class="inline-input" style="width:180px;" />
+        </div>
+        <div class="form-row">
+          <label for="nextCycleStartInput">下期开始日期</label>
+          <input type="date" id="nextCycleStartInput" class="ios-date-input tabular" />
+        </div>
+        <div class="form-row">
+          <label for="nextCycleEndInput">下期结束日期</label>
+          <input type="date" id="nextCycleEndInput" class="ios-date-input tabular" />
+        </div>
+      </div>
+      <button type="button" class="ios-btn ios-btn-primary" style="width:100%;" id="confirmCloseCycleBtn">
+        确认扎账并结转下期
+      </button>
+    </div>
+  </div>
+
+  <!-- Sheet 5: History Detail -->
+  <div class="bottom-sheet" id="historyDetailSheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-grabber-zone" id="historyDetailGrabber"><div class="sheet-grabber"></div></div>
+    <div class="sheet-header">
+      <button class="sheet-cancel-btn" id="historyDetailCloseBtn">关闭</button>
+      <h2 class="sheet-title" id="historyDetailTitle">历史扎账详情</h2>
+      <span class="sheet-spacer"></span>
+    </div>
+    <div class="sheet-body" id="historyDetailBody"></div>
+  </div>
+
+  <!-- Sheet 6: Read-Only Record Detail -->
+  <div class="bottom-sheet" id="detailSheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-grabber-zone" id="detailSheetGrabberZone"><div class="sheet-grabber"></div></div>
+    <div class="sheet-header">
+      <button class="sheet-cancel-btn" id="detailSheetCloseBtn">关闭</button>
+      <h2 class="sheet-title" id="detailSheetTitle">流水详情</h2>
+      <span class="sheet-spacer"></span>
+    </div>
+    <div class="sheet-body" id="detailSheetBody"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-pill" id="toastPill" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

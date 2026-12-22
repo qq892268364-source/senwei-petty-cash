@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A84FF"/>
+      <stop offset="100%" stop-color="#0055D4"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#EEF4FF" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="115" fill="url(#bg)"/>
+  <rect x="86" y="128" width="340" height="256" rx="44" fill="url(#card)"/>
+  <rect x="122" y="182" width="136" height="22" rx="11" fill="#007AFF" opacity="0.22"/>
+  <text x="122" y="294" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="112" font-weight="700" fill="#007AFF">¥</text>
+  <circle cx="348" cy="260" r="42" fill="#34C759"/>
+  <path d="M330 260l12 12 24-24" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
