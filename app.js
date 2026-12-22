@@ -538,7 +538,8 @@
     if (pill) pill.style.transform = `translateX(${idx * 100}%)`;
     const activeView = $(`view-${tabName}`);
     if (activeView) $('navCompactTitle').textContent = activeView.dataset.title || '总账';
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    const appShell = $('app');
+    if (appShell) appShell.scrollTo({ top: 0, behavior: 'instant' });
     renderAll();
   }
 
@@ -1052,8 +1053,9 @@
   // Event Wiring
   // =========================================================================
   function bindEvents() {
-    window.addEventListener('scroll', () => {
-      $('navBar').classList.toggle('scrolled', window.scrollY > 56);
+    const appShell = $('app');
+    appShell.addEventListener('scroll', () => {
+      $('navBar').classList.toggle('scrolled', appShell.scrollTop > 56);
     }, { passive: true });
 
     $('themeToggleBtn').addEventListener('click', () => {
